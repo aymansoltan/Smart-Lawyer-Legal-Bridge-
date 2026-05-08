@@ -709,9 +709,9 @@ namespace smartLaywer.Migrations
 
                     b.Property<string>("MimeType")
                         .IsRequired()
-                        .HasMaxLength(10)
+                        .HasMaxLength(1000)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(10)");
+                        .HasColumnType("varchar(1000)");
 
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
@@ -1223,7 +1223,7 @@ namespace smartLaywer.Migrations
                             FullName = "مدير النظام",
                             IsActive = true,
                             NationalId = "12345678901234",
-                            PasswordHash = "$2a$11$PszPRubAQE4fDmVijVaDQODTvCpyH3QSpkOApCplLeJuhBHb8Tf5a",
+                            PasswordHash = "$2a$11$2UPMRrl.ORHly2.lygdU9OodtquBhvIocyCrCOardx6SciS0GoCoq",
                             PhoneNumber = "01000000000",
                             RoleId = 1
                         });

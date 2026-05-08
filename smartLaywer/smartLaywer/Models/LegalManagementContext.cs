@@ -33,8 +33,12 @@ public partial class LegalManagementContext : DbContext
     {
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseSqlServer("Data Source =.\\SQLEXPRESS;Initial Catalog=LegalManagementDB; Integrated Security = True; Encrypt=False; Trust Server Certificate=True")
-                .ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
+            optionsBuilder.UseSqlServer(
+                "Data Source=.;Initial Catalog=LegalManagementDB;Integrated Security=True;Encrypt=False;Trust Server Certificate=True",
+                sqlOptions => sqlOptions.EnableRetryOnFailure()
+            )
+            .ConfigureWarnings(w => w.Ignore(
+                Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
         }
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -267,7 +271,7 @@ public partial class LegalManagementContext : DbContext
             entity.Property(e => e.DocType)
                 .IsRequired();
             entity.Property(e => e.FilePath).HasMaxLength(500).IsUnicode(false);
-            entity.Property(e => e.MimeType).HasMaxLength(10).IsUnicode(false);
+            entity.Property(e => e.MimeType).HasMaxLength(1000).IsUnicode(false);
             entity.Property(e => e.Title).HasMaxLength(500);
             entity.Property(e => e.UploadedAt)
                 .HasDefaultValueSql("(getdate())")

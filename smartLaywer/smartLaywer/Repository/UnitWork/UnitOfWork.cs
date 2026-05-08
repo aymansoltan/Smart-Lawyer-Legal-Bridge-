@@ -26,6 +26,7 @@ namespace smartLaywer.Repository.UnitWork
         public IDocumentRepository Document { get; }
 
         public IGenericRepository<Report> Reports { get; private set; }
+        public IGenericRepository<Document> Documents { get; private set; }
         public IGenericRepository<smartLaywer.Models.LegalLibrary> LegalLibraries { get; private set; }
         public UnitOfWork(LegalManagementContext context, IMapper mapper)
         {
@@ -46,6 +47,7 @@ namespace smartLaywer.Repository.UnitWork
             Users = new GenericRepository<User>(_context);
             Departments = new GenericRepository<Department>(_context);
             Reports = new GenericRepository<Report>(_context);
+            Documents = new GenericRepository<Document>(_context);
             HearingDetails = new HearingDetailsRepository(_context);
             Investigations = new InvestigationRepository(_context);
             Document = new DocumentRepository(context);
